@@ -14,10 +14,12 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - uses: android-actions/setup-android@v3
       - name: Gradle Build
-        run: chmod +x gradlew && ./gradlew assembleDebug
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
+        run: chmod +x gradlew && ./gradlew assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: mico-zeka-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+Verification: Kaydetme butonuna
